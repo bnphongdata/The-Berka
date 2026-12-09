@@ -480,31 +480,64 @@
           "Where": [
             {
               "Condition": {
-                "Top": {
-                  "Count": 15,
-                  "OrderBy": [
+                "In": {
+                  "Expressions": [
                     {
-                      "Direction": 2,
-                      "Expression": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "f"
-                            }
-                          },
-                          "Property": "Tong Tai Khoan"
-                        }
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "ten_quan_vi"
                       }
                     }
                   ],
-                  "Target": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "d"
-                        }
-                      },
-                      "Property": "ten_quan_vi"
+                  "Table": {
+                    "Subquery": {
+                      "Query": {
+                        "Version": 2,
+                        "From": [
+                          {
+                            "Name": "d1",
+                            "Entity": "dim_district",
+                            "Type": 0
+                          },
+                          {
+                            "Name": "f1",
+                            "Entity": "fact_account",
+                            "Type": 0
+                          }
+                        ],
+                        "Select": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "d1"
+                                }
+                              },
+                              "Property": "ten_quan_vi"
+                            }
+                          }
+                        ],
+                        "OrderBy": [
+                          {
+                            "Direction": 2,
+                            "Expression": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "f1"
+                                  }
+                                },
+                                "Property": "Tong Tai Khoan"
+                              }
+                            }
+                          }
+                        ],
+                        "Top": 15
+                      }
                     }
                   }
                 }

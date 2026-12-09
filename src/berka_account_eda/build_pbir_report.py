@@ -428,25 +428,58 @@ def _make_chart(
                         "Where": [
                             {
                                 "Condition": {
-                                    "Top": {
-                                        "Count": top_n,
-                                        "OrderBy": [
+                                    "In": {
+                                        "Expressions": [
                                             {
-                                                "Direction": 2,
-                                                "Expression": {
-                                                    "Measure": {
-                                                        "Expression": {
-                                                            "SourceRef": {"Source": "f"}
-                                                        },
-                                                        "Property": y_msr,
-                                                    }
-                                                },
+                                                "Column": {
+                                                    "Expression": {"SourceRef": {"Source": "d"}},
+                                                    "Property": cat_prop,
+                                                }
                                             }
                                         ],
-                                        "Target": {
-                                            "Column": {
-                                                "Expression": {"SourceRef": {"Source": "d"}},
-                                                "Property": cat_prop,
+                                        "Table": {
+                                            "Subquery": {
+                                                "Query": {
+                                                    "Version": 2,
+                                                    "From": [
+                                                        {
+                                                            "Name": "d1",
+                                                            "Entity": cat_entity,
+                                                            "Type": 0,
+                                                        },
+                                                        {
+                                                            "Name": "f1",
+                                                            "Entity": y_entity,
+                                                            "Type": 0,
+                                                        },
+                                                    ],
+                                                    "Select": [
+                                                        {
+                                                            "Column": {
+                                                                "Expression": {
+                                                                    "SourceRef": {"Source": "d1"}
+                                                                },
+                                                                "Property": cat_prop,
+                                                            }
+                                                        }
+                                                    ],
+                                                    "OrderBy": [
+                                                        {
+                                                            "Direction": 2,
+                                                            "Expression": {
+                                                                "Measure": {
+                                                                    "Expression": {
+                                                                        "SourceRef": {
+                                                                            "Source": "f1"
+                                                                        }
+                                                                    },
+                                                                    "Property": y_msr,
+                                                                }
+                                                            },
+                                                        }
+                                                    ],
+                                                    "Top": top_n,
+                                                }
                                             }
                                         },
                                     }
@@ -627,20 +660,12 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             "themeCollection": {
                 "baseTheme": {
                     "name": "CY24SU10",
-                    "reportVersionAtImport": {
-                        "visual": "1.8.95",
-                        "report": "2.0.95",
-                        "page": "1.3.95",
-                    },
+                    "reportVersionAtImport": "5.59",
                     "type": "SharedResources",
                 },
                 "customTheme": {
                     "name": "ExecutiveTheme.json",
-                    "reportVersionAtImport": {
-                        "visual": "1.8.95",
-                        "report": "2.0.95",
-                        "page": "1.3.95",
-                    },
+                    "reportVersionAtImport": "5.59",
                     "type": "RegisteredResources",
                 },
             },
