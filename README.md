@@ -45,7 +45,7 @@ flowchart LR
     B --> C["Clean Parquet<br/>data/clean/accounts_clean.parquet"]
     B --> D["Quality Audit<br/>data_quality_audit.json"]
     C --> E["Statistical & Forensic Engine<br/>analysis.py (SciPy + Statsmodels)"]
-    E --> F["200-DPI Visuals & Reports<br/>figures/*.png + Bao_Cao_Phan_Tich.md"]
+    E --> F["200-DPI Visuals, DOCX & BI<br/>figures/*.png + Bao_Cao.docx + TheBerka.pbip"]
 ```
 
 | Layer | Tooling | Why Chosen (Tier A Right-Sizing) |
@@ -89,7 +89,6 @@ flowchart LR
 
 - **Power BI Bento Dashboard (Vietnamese `.pbip`):** [bi/powerbi_project/TheBerka.pbip](bi/powerbi_project/TheBerka.pbip)
 - **Vietnamese Executive Report (DOCX):** [reports/Bao_Cao_Phan_Tich_The_Berka.docx](reports/Bao_Cao_Phan_Tich_The_Berka.docx)
-- **Vietnamese Executive Report (Markdown):** [reports/Bao_Cao_Phan_Tich_Berka_Account.md](reports/Bao_Cao_Phan_Tich_Berka_Account.md)
 - **Data Lineage & Cleaning Log:** [docs/data_lineage_and_cleaning.md](docs/data_lineage_and_cleaning.md)
 - **Machine-Readable Audit & Metrics:** [reports/outputs/data_quality_audit.json](reports/outputs/data_quality_audit.json) | [reports/outputs/metrics_summary.json](reports/outputs/metrics_summary.json)
 
@@ -102,10 +101,15 @@ The Berka/
 ├── account.csv                                   # Immutable raw input (4,500 rows)
 ├── pyproject.toml                                # uv project & Ruff/Pytest config
 ├── LICENSE                                       # MIT License (Bùi Nhất Phong)
+├── bi/powerbi_project/
+│   ├── TheBerka.pbip                             # Power BI Project entry point
+│   ├── TheBerka.SemanticModel/                   # TMDL Star Schema + 23 DAX measures
+│   ├── TheBerka.Report/                          # 3-page Vietnamese Bento PBIR report
+│   └── data/                                     # Gold Star Schema CSVs
 ├── docs/
 │   └── data_lineage_and_cleaning.md              # Cleaning rules & DuckDB reconciliation
 ├── reports/
-│   ├── Bao_Cao_Phan_Tich_Berka_Account.md        # Vietnamese analytical report
+│   ├── Bao_Cao_Phan_Tich_The_Berka.docx          # Vietnamese executive DOCX report
 │   ├── figures/                                  # 4 publication-grade 200-DPI PNGs
 │   └── outputs/                                  # JSON audit & statistical metrics
 ├── src/berka_account_eda/
@@ -114,6 +118,9 @@ The Berka/
 │   ├── stats_helpers.py                          # Robust estimators, Wilson CI, Gini
 │   ├── analysis.py                               # Targeted statistical & forensic suite
 │   ├── charts.py                                 # 200-DPI Matplotlib visualization suite
+│   ├── export_pbi_star_schema.py                 # Gold Star Schema CSV exporter
+│   ├── build_pbir_report.py                      # PBIR Bento generator & TMDL validator
+│   ├── build_docx_report.py                      # Vietnamese DOCX executive report builder
 │   └── run_all.py                                # End-to-end CLI entrypoint
 └── tests/
     └── test_pipeline.py                          # Automated reconciliation & invariant tests
