@@ -75,6 +75,12 @@ table dim_date
 		summarizeBy: none
 		sourceColumn: cuoi_tuan
 
+	column thang_dau_ky = DATE(dim_date[nam], dim_date[thang_so], 1)
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: b0b3fd83-015f-4eae-b53d-171f3852f03d
+		summarizeBy: none
+
 	partition dim_date = m
 		mode: import
 		source =

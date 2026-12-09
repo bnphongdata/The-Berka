@@ -12,12 +12,12 @@ import pandas as pd
 from berka_account_eda.pipeline import get_paths, run_ingestion_pipeline
 
 DOW_VI = {
-    0: "Thứ 2",
-    1: "Thứ 3",
-    2: "Thứ 4",
-    3: "Thứ 5",
-    4: "Thứ 6",
-    5: "Thứ 7",
+    0: "T2",
+    1: "T3",
+    2: "T4",
+    3: "T5",
+    4: "T6",
+    5: "T7",
     6: "CN",
 }
 

@@ -185,8 +185,8 @@ def _make_textbox(
         vco["padding"] = [
             {
                 "properties": {
-                    "top": _lit("8D"),
-                    "bottom": _lit("6D"),
+                    "top": _lit("6D"),
+                    "bottom": _lit("4D"),
                     "left": _lit("12D"),
                     "right": _lit("12D"),
                 }
@@ -311,7 +311,7 @@ def _make_chart(
     bar_color: str | None = None,
     show_labels: bool = True,
     sort_desc_by_y: bool = True,
-    top_n: int | None = None,
+    continuous_axis: bool = False,
 ) -> dict[str, Any]:
     query_state: dict[str, Any] = {
         "Category": {"projections": [_proj_col(cat_entity, cat_prop, cat_label)]},
@@ -338,20 +338,20 @@ def _make_chart(
                     "show": _lit("true" if show_labels else "false"),
                     "color": {"solid": {"color": _lit("'#334155'")}},
                     "fontSize": _lit("8.5D"),
+                    "labelDisplayUnits": _lit("1D"),
                 }
             }
         ],
     }
     if visual_type != "donutChart":
-        objects["categoryAxis"] = [
-            {
-                "properties": {
-                    "showAxisTitle": _lit("false"),
-                    "labelColor": {"solid": {"color": _lit("'#475569'")}},
-                    "fontSize": _lit("8.5D"),
-                }
-            }
-        ]
+        cat_axis_props: dict[str, Any] = {
+            "showAxisTitle": _lit("false"),
+            "labelColor": {"solid": {"color": _lit("'#475569'")}},
+            "fontSize": _lit("8.5D"),
+        }
+        if continuous_axis:
+            cat_axis_props["axisType"] = _lit("'Continuous'")
+        objects["categoryAxis"] = [{"properties": cat_axis_props}]
         objects["valueAxis"] = [
             {
                 "properties": {
@@ -398,85 +398,6 @@ def _make_chart(
         "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": z},
         "visual": visual_block,
     }
-
-    if top_n is not None:
-        container["filterConfig"] = {
-            "filters": [
-                {
-                    "name": f"Top{top_n}_{cat_prop}",
-                    "field": _col(cat_entity, cat_prop),
-                    "type": "TopN",
-                    "filter": {
-                        "Version": 2,
-                        "From": [
-                            {"Name": "d", "Entity": cat_entity, "Type": 0},
-                            {"Name": "f", "Entity": y_entity, "Type": 0},
-                        ],
-                        "Where": [
-                            {
-                                "Condition": {
-                                    "In": {
-                                        "Expressions": [
-                                            {
-                                                "Column": {
-                                                    "Expression": {"SourceRef": {"Source": "d"}},
-                                                    "Property": cat_prop,
-                                                }
-                                            }
-                                        ],
-                                        "Table": {
-                                            "Subquery": {
-                                                "Query": {
-                                                    "Version": 2,
-                                                    "From": [
-                                                        {
-                                                            "Name": "d1",
-                                                            "Entity": cat_entity,
-                                                            "Type": 0,
-                                                        },
-                                                        {
-                                                            "Name": "f1",
-                                                            "Entity": y_entity,
-                                                            "Type": 0,
-                                                        },
-                                                    ],
-                                                    "Select": [
-                                                        {
-                                                            "Column": {
-                                                                "Expression": {
-                                                                    "SourceRef": {"Source": "d1"}
-                                                                },
-                                                                "Property": cat_prop,
-                                                            }
-                                                        }
-                                                    ],
-                                                    "OrderBy": [
-                                                        {
-                                                            "Direction": 2,
-                                                            "Expression": {
-                                                                "Measure": {
-                                                                    "Expression": {
-                                                                        "SourceRef": {
-                                                                            "Source": "f1"
-                                                                        }
-                                                                    },
-                                                                    "Property": y_msr,
-                                                                }
-                                                            },
-                                                        }
-                                                    ],
-                                                    "Top": top_n,
-                                                }
-                                            }
-                                        },
-                                    }
-                                }
-                            }
-                        ],
-                    },
-                }
-            ]
-        }
 
     return container
 
@@ -802,7 +723,7 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 300,
                 "Xu Hướng Mở Tài Khoản",
                 "dim_date",
-                "thang_nam",
+                "thang_dau_ky",
                 "fact_account",
                 "Tong Tai Khoan",
                 cat_label="Tháng",
@@ -810,6 +731,7 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 bar_color="#6D4AFF",
                 show_labels=False,
                 sort_desc_by_y=False,
+                continuous_axis=True,
             ),
             _make_chart(
                 "ch_co_cau_ky",
@@ -841,13 +763,12 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "dim_district",
                 "ten_quan_vi",
                 "fact_account",
-                "Tong Tai Khoan",
+                "Tong TK Top 8",
                 cat_label="Quận/Huyện",
                 y_label="Tài khoản",
                 bar_color="#3B6FF5",
                 show_labels=True,
                 sort_desc_by_y=True,
-                top_n=8,
             ),
             # Row 3: 3 Lower Bento Charts (Purple Column + Pink Rate Bar + Emerald Bar)
             _make_chart(
@@ -890,7 +811,7 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             ),
             _make_chart(
                 "ch_thu_trong_tuan",
-                "clusteredBarChart",
+                "clusteredColumnChart",
                 856,
                 422,
                 408,
@@ -1116,11 +1037,10 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "dim_district",
                 "ten_quan_vi",
                 "fact_account",
-                "Tong Tai Khoan",
+                "Tong TK Top 15",
                 bar_color="#3B6FF5",
                 show_labels=True,
                 sort_desc_by_y=True,
-                top_n=15,
             ),
         ],
     }
@@ -1161,7 +1081,7 @@ def validate_pbir_against_tmdl(pbi_root: Path) -> dict[str, Any]:
     for tmdl_file in tmdl_tables_dir.glob("*.tmdl"):
         entity = tmdl_file.stem
         text = tmdl_file.read_text(encoding="utf-8")
-        cols = set(re.findall(r"^\tcolumn\s+([^\r\n]+)", text, flags=re.MULTILINE))
+        cols = set(re.findall(r"^\tcolumn\s+([^\r\n=]+?)(?:\s*=|\s*$)", text, flags=re.MULTILINE))
         msrs = set(re.findall(r"^\tmeasure\s+([^=\r\n]+?)\s*=", text, flags=re.MULTILINE))
         cleaned = {c.strip().strip("'") for c in cols | msrs}
         valid_entities[entity] = cleaned

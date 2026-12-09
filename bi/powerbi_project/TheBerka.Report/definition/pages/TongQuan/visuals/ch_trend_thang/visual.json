@@ -23,11 +23,11 @@
                       "Entity": "dim_date"
                     }
                   },
-                  "Property": "thang_nam"
+                  "Property": "thang_dau_ky"
                 }
               },
-              "queryRef": "dim_date.thang_nam",
-              "nativeQueryRef": "thang_nam",
+              "queryRef": "dim_date.thang_dau_ky",
+              "nativeQueryRef": "thang_dau_ky",
               "displayName": "Tháng"
             }
           ]
@@ -62,7 +62,7 @@
                     "Entity": "dim_date"
                   }
                 },
-                "Property": "thang_nam"
+                "Property": "thang_dau_ky"
               }
             },
             "direction": "Ascending"
@@ -99,6 +99,13 @@
                   "Value": "8.5D"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -128,6 +135,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Continuous'"
                 }
               }
             }

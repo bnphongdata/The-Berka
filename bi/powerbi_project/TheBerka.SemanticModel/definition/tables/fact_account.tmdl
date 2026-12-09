@@ -107,6 +107,30 @@ table fact_account
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: f8ffff55-b9f0-4d64-a549-b0c3a536d373
 
+	measure 'Tong TK Top 8' =
+			VAR _top8 = TOPN(8, ALLSELECTED(dim_district[ten_quan_vi]), [Tong Tai Khoan], DESC)
+			RETURN
+			IF(
+			    SELECTEDVALUE(dim_district[ten_quan_vi]) IN _top8,
+			    [Tong Tai Khoan],
+			    BLANK()
+			)
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: 7ced05e9-effb-48cb-9ce1-ccaa5b87aecb
+
+	measure 'Tong TK Top 15' =
+			VAR _top15 = TOPN(15, ALLSELECTED(dim_district[ten_quan_vi]), [Tong Tai Khoan], DESC)
+			RETURN
+			IF(
+			    SELECTEDVALUE(dim_district[ten_quan_vi]) IN _top15,
+			    [Tong Tai Khoan],
+			    BLANK()
+			)
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: 87319cc3-72f2-43a6-afaf-ee1bee8bd4e8
+
 	column account_id
 		dataType: int64
 		isKey

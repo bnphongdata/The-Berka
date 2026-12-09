@@ -42,11 +42,11 @@
                       "Entity": "fact_account"
                     }
                   },
-                  "Property": "Tong Tai Khoan"
+                  "Property": "Tong TK Top 8"
                 }
               },
-              "queryRef": "fact_account.Tong Tai Khoan",
-              "nativeQueryRef": "Tong Tai Khoan",
+              "queryRef": "fact_account.Tong TK Top 8",
+              "nativeQueryRef": "Tong TK Top 8",
               "displayName": "Tài khoản"
             }
           ]
@@ -62,7 +62,7 @@
                     "Entity": "fact_account"
                   }
                 },
-                "Property": "Tong Tai Khoan"
+                "Property": "Tong TK Top 8"
               }
             },
             "direction": "Descending"
@@ -97,6 +97,13 @@
               "expr": {
                 "Literal": {
                   "Value": "8.5D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             }
@@ -404,105 +411,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "Top8_ten_quan_vi",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_district"
-              }
-            },
-            "Property": "ten_quan_vi"
-          }
-        },
-        "type": "TopN",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "dim_district",
-              "Type": 0
-            },
-            {
-              "Name": "f",
-              "Entity": "fact_account",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "ten_quan_vi"
-                      }
-                    }
-                  ],
-                  "Table": {
-                    "Subquery": {
-                      "Query": {
-                        "Version": 2,
-                        "From": [
-                          {
-                            "Name": "d1",
-                            "Entity": "dim_district",
-                            "Type": 0
-                          },
-                          {
-                            "Name": "f1",
-                            "Entity": "fact_account",
-                            "Type": 0
-                          }
-                        ],
-                        "Select": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "d1"
-                                }
-                              },
-                              "Property": "ten_quan_vi"
-                            }
-                          }
-                        ],
-                        "OrderBy": [
-                          {
-                            "Direction": 2,
-                            "Expression": {
-                              "Measure": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Source": "f1"
-                                  }
-                                },
-                                "Property": "Tong Tai Khoan"
-                              }
-                            }
-                          }
-                        ],
-                        "Top": 8
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }
