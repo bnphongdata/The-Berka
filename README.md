@@ -88,7 +88,8 @@ flowchart LR
 ## Deliverables & Reports
 
 - **Power BI Bento Dashboard (Vietnamese `.pbip`):** [bi/powerbi_project/TheBerka.pbip](bi/powerbi_project/TheBerka.pbip)
-- **Vietnamese Executive Report:** [reports/Bao_Cao_Phan_Tich_Berka_Account.md](reports/Bao_Cao_Phan_Tich_Berka_Account.md)
+- **Vietnamese Executive Report (DOCX):** [reports/Bao_Cao_Phan_Tich_The_Berka.docx](reports/Bao_Cao_Phan_Tich_The_Berka.docx)
+- **Vietnamese Executive Report (Markdown):** [reports/Bao_Cao_Phan_Tich_Berka_Account.md](reports/Bao_Cao_Phan_Tich_Berka_Account.md)
 - **Data Lineage & Cleaning Log:** [docs/data_lineage_and_cleaning.md](docs/data_lineage_and_cleaning.md)
 - **Machine-Readable Audit & Metrics:** [reports/outputs/data_quality_audit.json](reports/outputs/data_quality_audit.json) | [reports/outputs/metrics_summary.json](reports/outputs/metrics_summary.json)
 

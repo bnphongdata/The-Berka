@@ -7,9 +7,26 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from docx import Document
+
 from berka_account_eda.analysis import run_statistical_analysis
+from berka_account_eda.build_docx_report import build_vietnamese_docx
 from berka_account_eda.build_pbir_report import validate_pbir_against_tmdl
 from berka_account_eda.pipeline import get_paths, run_ingestion_pipeline
+
+
+def test_docx_report_generation() -> None:
+    """Verify Vietnamese DOCX report builds cleanly with reconciled totals and embedded images."""
+    root = Path(__file__).resolve().parents[1]
+    out_docx = build_vietnamese_docx(root)
+    assert out_docx.exists()
+    doc = Document(out_docx)
+    assert doc.core_properties.author == "Bùi Nhất Phong"
+    assert len(doc.inline_shapes) == 4
+    assert len(doc.tables) == 5
+    full_text = "\n".join(p.text for p in doc.paragraphs)
+    assert "4.500" in full_text
+    assert "554" in full_text
 
 
 def test_pbi_pbir_tmdl_bindings() -> None:
