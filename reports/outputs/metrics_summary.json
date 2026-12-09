@@ -1,0 +1,273 @@
+{
+  "dataset_overview": {
+    "total_accounts": 4500,
+    "unique_districts": 77,
+    "date_start": "1993-01-01",
+    "date_end": "1997-12-29",
+    "total_months": 60,
+    "account_id_min": 1,
+    "account_id_max": 11382
+  },
+  "frequency_mix": [
+    {
+      "frequency_en": "Monthly",
+      "count": 4167,
+      "share_pct": 92.6,
+      "wilson_ci_95_pct": [
+        91.8,
+        93.33
+      ]
+    },
+    {
+      "frequency_en": "Weekly",
+      "count": 240,
+      "share_pct": 5.33,
+      "wilson_ci_95_pct": [
+        4.71,
+        6.03
+      ]
+    },
+    {
+      "frequency_en": "Per-Transaction",
+      "count": 93,
+      "share_pct": 2.07,
+      "wilson_ci_95_pct": [
+        1.69,
+        2.53
+      ]
+    }
+  ],
+  "district_concentration": {
+    "robust_summary": {
+      "n": 77.0,
+      "mean": 58.44,
+      "std": 60.72,
+      "min": 32.0,
+      "p25": 42.0,
+      "median": 48.0,
+      "p75": 53.0,
+      "iqr": 11.0,
+      "p90": 61.4,
+      "p99": 248.48,
+      "max": 554.0,
+      "skewness": 7.43,
+      "winsorized_mean_5pct": 52.6
+    },
+    "median_bootstrap_95_ci": {
+      "estimate": 48.0,
+      "ci_low": 45.0,
+      "ci_high": 49.0
+    },
+    "gini_coefficient": 0.2431,
+    "top1_district_id": 1,
+    "top1_count": 554,
+    "top1_share_pct": 12.31,
+    "top4_share_pct": 21.53,
+    "top20pct_districts_count": 15,
+    "top20pct_share_pct": 37.64,
+    "mad_outliers": [
+      {
+        "district_id": 1,
+        "account_count": 554,
+        "mad_z": 68.26,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 70,
+        "account_count": 152,
+        "mad_z": 14.03,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 74,
+        "account_count": 135,
+        "mad_z": 11.74,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 54,
+        "account_count": 128,
+        "mad_z": 10.79,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 64,
+        "account_count": 92,
+        "mad_z": 5.94,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 72,
+        "account_count": 88,
+        "mad_z": 5.4,
+        "is_mad_outlier": true
+      },
+      {
+        "district_id": 68,
+        "account_count": 83,
+        "mad_z": 4.72,
+        "is_mad_outlier": true
+      }
+    ]
+  },
+  "id_regime_forensics": {
+    "cutoff": 4000,
+    "standard_le_4000": {
+      "count": 3803,
+      "share_of_accounts_pct": 84.51,
+      "id_space_fill_pct": 95.08,
+      "non_monthly_count": 224,
+      "non_monthly_rate_pct": 5.89,
+      "non_monthly_wilson_95_pct": [
+        5.19,
+        6.68
+      ],
+      "weekly_count": 162,
+      "per_tx_count": 62
+    },
+    "sparse_gt_4000": {
+      "count": 697,
+      "share_of_accounts_pct": 15.49,
+      "id_space_fill_pct": 9.44,
+      "non_monthly_count": 109,
+      "non_monthly_rate_pct": 15.64,
+      "non_monthly_wilson_95_pct": [
+        13.13,
+        18.52
+      ],
+      "weekly_count": 78,
+      "per_tx_count": 31
+    },
+    "chi2_3x2_stat": 81.73,
+    "chi2_3x2_p_value": 1.7930157353575306e-18,
+    "cramers_v_bias_corrected": 0.1331,
+    "non_monthly_z_stat": 9.04,
+    "non_monthly_p_value": 1.5922063841918874e-19,
+    "non_monthly_diff_pp": 9.75,
+    "non_monthly_relative_risk": 2.66
+  },
+  "temporal_regimes": {
+    "yearly_summary": [
+      {
+        "year": 1993,
+        "total_openings": 1139,
+        "share_pct": 25.31,
+        "yoy_change_pct": null,
+        "monthly_mean": 94.92,
+        "monthly_median": 97.0,
+        "monthly_iqr": 12.0,
+        "monthly_min": 75,
+        "monthly_max": 115
+      },
+      {
+        "year": 1994,
+        "total_openings": 439,
+        "share_pct": 9.76,
+        "yoy_change_pct": -61.46,
+        "monthly_mean": 36.58,
+        "monthly_median": 35.0,
+        "monthly_iqr": 8.5,
+        "monthly_min": 24,
+        "monthly_max": 55
+      },
+      {
+        "year": 1995,
+        "total_openings": 661,
+        "share_pct": 14.69,
+        "yoy_change_pct": 50.57,
+        "monthly_mean": 55.08,
+        "monthly_median": 54.5,
+        "monthly_iqr": 11.5,
+        "monthly_min": 44,
+        "monthly_max": 65
+      },
+      {
+        "year": 1996,
+        "total_openings": 1363,
+        "share_pct": 30.29,
+        "yoy_change_pct": 106.2,
+        "monthly_mean": 113.58,
+        "monthly_median": 110.5,
+        "monthly_iqr": 18.75,
+        "monthly_min": 91,
+        "monthly_max": 137
+      },
+      {
+        "year": 1997,
+        "total_openings": 898,
+        "share_pct": 19.96,
+        "yoy_change_pct": -34.12,
+        "monthly_mean": 74.83,
+        "monthly_median": 78.5,
+        "monthly_iqr": 16.5,
+        "monthly_min": 62,
+        "monthly_max": 83
+      }
+    ],
+    "kruskal_wallis_years_stat": 53.23,
+    "kruskal_wallis_years_p_value": 7.63987064683938e-11,
+    "transition_1993_to_1994": {
+      "u_statistic": 0.0,
+      "p_value": 3.629993584104522e-05,
+      "cliffs_delta": -1.0,
+      "effect_magnitude": "large"
+    },
+    "transition_1995_to_1996": {
+      "u_statistic": 144.0,
+      "p_value": 3.6017053686677334e-05,
+      "cliffs_delta": 1.0,
+      "effect_magnitude": "large"
+    },
+    "transition_1996_to_1997": {
+      "u_statistic": 0.0,
+      "p_value": 3.5735899810122086e-05,
+      "cliffs_delta": -1.0,
+      "effect_magnitude": "large"
+    },
+    "stl_variance_decomposition": {
+      "trend_var_pct_of_total": 51.63,
+      "seasonal_var_pct_of_total": 21.84,
+      "remainder_var_pct_of_total": 38.8
+    },
+    "month_of_year_kruskal_stat": 0.67,
+    "month_of_year_kruskal_p_value": 1.0
+  },
+  "stability_and_method_gate": {
+    "frequency_by_year_chi2": 3.39,
+    "frequency_by_year_p_value": 0.9072,
+    "frequency_by_district1_chi2": 2.24,
+    "frequency_by_district1_p_value": 0.3262,
+    "district1_share_by_year_chi2": 2.73,
+    "district1_share_by_year_p_value": 0.6038,
+    "kitagawa_skipped_reason": "Statement frequency share is stable across years (p=0.9072) and District 1 vs Rest (p=0.3262); no confounded rate gap exists.",
+    "rfm_clv_skipped_reason": "Dataset contains only the account master table without transaction, loan, or disposition history."
+  },
+  "calendar_forensics": {
+    "day_of_week_counts": {
+      "Mon": 614,
+      "Tue": 655,
+      "Wed": 672,
+      "Thu": 630,
+      "Fri": 641,
+      "Sat": 636,
+      "Sun": 652
+    },
+    "day_of_week_chi2_stat": 3.31,
+    "day_of_week_chi2_p_value": 0.7688,
+    "dom_8_count": 302,
+    "dom_1_29_median": 146.0,
+    "dom_8_mad_zscore": 8.77,
+    "dom_30_count": 76,
+    "dom_30_months_present": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      10,
+      12
+    ],
+    "dom_31_count": 0,
+    "feb_29_count": 0
+  }
+}

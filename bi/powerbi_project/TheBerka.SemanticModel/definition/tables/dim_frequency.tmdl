@@ -1,0 +1,48 @@
+table dim_frequency
+	lineageTag: ac4289ad-acad-4aaf-a20e-b37a3eec3948
+
+	column frequency_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 88430a0c-db3f-44e0-87ba-4567a1b092b1
+		summarizeBy: none
+		sourceColumn: frequency_sk
+
+	column frequency_cz
+		dataType: string
+		isHidden
+		lineageTag: 86fd3fc2-0358-4d48-9310-7d33292d6521
+		summarizeBy: none
+		sourceColumn: frequency_cz
+
+	column ky_sao_ke_vi
+		dataType: string
+		lineageTag: 06cd6ca2-4f8e-4051-a7f9-353dfe360ec7
+		summarizeBy: none
+		sourceColumn: ky_sao_ke_vi
+		sortByColumn: thu_tu_sap_xep
+
+	column nhom_chu_ky_vi
+		dataType: string
+		lineageTag: 62dc666a-198d-4eb6-bc85-0843521b6a48
+		summarizeBy: none
+		sourceColumn: nhom_chu_ky_vi
+
+	column thu_tu_sap_xep
+		dataType: int64
+		isHidden
+		lineageTag: 6224408c-afaf-4bb1-9160-7c60620a2997
+		summarizeBy: none
+		sourceColumn: thu_tu_sap_xep
+
+	partition dim_frequency = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_frequency.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"frequency_sk", Int64.Type}, {"frequency_cz", type text}, {"ky_sao_ke_vi", type text}, {"nhom_chu_ky_vi", type text}, {"thu_tu_sap_xep", Int64.Type}}, "en-US")
+				in
+				    Typed
+

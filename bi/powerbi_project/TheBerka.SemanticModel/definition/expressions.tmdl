@@ -1,0 +1,4 @@
+/// Thư mục chứa các bảng CSV Gold Star Schema cho Power BI Desktop
+expression DataFolder = "D:\Data Analyst\The Berka\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5d00268d-36e3-499d-ba24-8ef2342b9f66
+

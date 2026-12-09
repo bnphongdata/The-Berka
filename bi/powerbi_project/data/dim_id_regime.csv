@@ -1,0 +1,4 @@
+id_regime_sk,nhom_id_vi,mo_ta_mat_do_vi,thu_tu_sap_xep
+-1,Không xác định,Không xác định,99
+1,ID <= 4.000,"Mật độ dày (95,1%)",1
+2,ID > 4.000,"Mật độ thưa (9,4%)",2

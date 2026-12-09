@@ -1,0 +1,193 @@
+table fact_account
+	lineageTag: 65856d10-9218-4e19-89ed-dc103e812373
+
+	measure 'Tong Tai Khoan' = COUNTROWS(fact_account)
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: 40c49df3-c43d-400d-b5ea-4e02259b932e
+
+	measure 'So TK Hang Thang' = CALCULATE([Tong Tai Khoan], dim_frequency[frequency_cz] = "POPLATEK MESICNE")
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: e82f9f13-0bd2-46ea-b38f-d47ed8a4bc5f
+
+	measure 'So TK Hang Tuan' = CALCULATE([Tong Tai Khoan], dim_frequency[frequency_cz] = "POPLATEK TYDNE")
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: 2af0fad4-eccb-4419-8e2e-b8303f9ca6d4
+
+	measure 'So TK Theo Giao Dich' = CALCULATE([Tong Tai Khoan], dim_frequency[frequency_cz] = "POPLATEK PO OBRATU")
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: b33bd716-e141-4535-a047-b0308e78745e
+
+	measure 'So TK Ngoai Thang' = SUM(fact_account[is_non_monthly])
+		formatString: #,##0
+		displayFolder: 01_Chi_So_Chinh
+		lineageTag: 9d8d0c7a-01f9-46b3-8172-1ddc38cc20b0
+
+	measure 'Ty Le Hang Thang' = DIVIDE([So TK Hang Thang], [Tong Tai Khoan], 0)
+		formatString: 0.0%
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: a7c5bc4b-2d4f-441d-97cc-82c63f3da27e
+
+	measure 'Ty Le Ngoai Thang' = DIVIDE([So TK Ngoai Thang], [Tong Tai Khoan], 0)
+		formatString: 0.0%
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: 47441350-fae3-4c73-9ed8-2a3e3648cdc9
+
+	measure 'So TK ID Lon Hon 4000' = SUM(fact_account[is_id_gt_4000])
+		formatString: #,##0
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: bd5b0da0-9fad-4be0-a2b2-f8d392c30cc3
+
+	measure 'Ty Le ID Lon Hon 4000' = DIVIDE([So TK ID Lon Hon 4000], [Tong Tai Khoan], 0)
+		formatString: 0.0%
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: fb282df4-5798-4900-839e-5f80faf4705a
+
+	measure 'So TK Quan 1' = SUM(fact_account[is_district_1])
+		formatString: #,##0
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: e6b95ecd-63e5-4598-8906-baa74a584498
+
+	measure 'Ty Trong Quan 1' = DIVIDE([So TK Quan 1], [Tong Tai Khoan], 0)
+		formatString: 0.0%
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: 5c5a7f72-df63-41c7-9a59-e00c2d40b0c6
+
+	measure 'Ty Trong Tong TK' = DIVIDE([Tong Tai Khoan], CALCULATE([Tong Tai Khoan], ALL(dim_district), ALL(dim_frequency), ALL(dim_id_regime)), 0)
+		formatString: 0.0%
+		displayFolder: 02_Ty_Le_Phan_Khuc
+		lineageTag: d2a55ea9-c85f-4dde-a1ac-ef8b6efa27ce
+
+	measure 'So Quan Co Du Lieu' = DISTINCTCOUNT(fact_account[district_sk])
+		formatString: #,##0
+		displayFolder: 03_Thoi_Gian_Va_Kiem_Toan
+		lineageTag: d1157186-6fbb-4d8f-abed-5aa64e5be7e9
+
+	measure 'TB TK Moi Thang' = DIVIDE([Tong Tai Khoan], DISTINCTCOUNT(dim_date[thang_nam]), 0)
+		formatString: #,##0.0
+		displayFolder: 03_Thoi_Gian_Va_Kiem_Toan
+		lineageTag: 27f9f619-6f04-48ae-bd02-e93d59866acd
+
+	measure 'Tang Truong YoY' =
+			VAR _curr = [Tong Tai Khoan]
+			VAR _prev = CALCULATE([Tong Tai Khoan], DATEADD(dim_date[full_date], -1, YEAR))
+			RETURN IF(ISBLANK(_prev), BLANK(), DIVIDE(_curr - _prev, _prev, 0))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03_Thoi_Gian_Va_Kiem_Toan
+		lineageTag: 46a5031d-03bc-43ba-a1a1-ee35be2bf587
+
+	measure 'Canh Bao Mau Nho' = IF([Tong Tai Khoan] < 30, "Mẫu nhỏ (n < 30)", "Đạt chuẩn (n >= 30)")
+		displayFolder: 03_Thoi_Gian_Va_Kiem_Toan
+		lineageTag: f01b7924-9bb8-43ad-a385-88c225681a09
+
+	measure 'Sub Tong TK' = FORMAT([So Quan Co Du Lieu], "#,##0") & " quận/huyện · " & FORMAT([TB TK Moi Thang], "#,##0.0") & " TK/tháng"
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: 6bed34e9-ccca-430f-8151-e4db2cfba3b3
+
+	measure 'Sub Hang Thang' = FORMAT([So TK Hang Thang], "#,##0") & " tài khoản"
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: 787d840f-fc7e-40da-8033-108ebfb6e865
+
+	measure 'Sub Ngoai Thang' = "Tuần: " & FORMAT([So TK Hang Tuan], "#,##0") & " · GD: " & FORMAT([So TK Theo Giao Dich], "#,##0")
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: c291ab53-adb9-4516-ada1-b490e392c452
+
+	measure 'Sub ID Lon' = FORMAT([So TK ID Lon Hon 4000], "#,##0") & " TK · 2,66× ngoài tháng"
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: 48d7c74d-0af1-42c8-800d-f2d0921f3ac0
+
+	measure 'Sub Quan 1' = FORMAT([So TK Quan 1], "#,##0") & " TK · Gấp 11,5× trung vị"
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: eed8783c-3ad4-48dc-baeb-f9cba87010fa
+
+	column account_id
+		dataType: int64
+		isKey
+		lineageTag: 9d4ee089-a6e9-411f-b278-e1aa9477b723
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column date_sk
+		dataType: int64
+		isHidden
+		lineageTag: 5d732f21-be2a-4925-bb98-7f06b7623676
+		summarizeBy: none
+		sourceColumn: date_sk
+
+	column opened_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 2035c11d-f77d-432e-bc15-4cf6f8d5bb94
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	column district_sk
+		dataType: int64
+		isHidden
+		lineageTag: f504d19f-7f27-4a39-b2da-795caf7215e7
+		summarizeBy: none
+		sourceColumn: district_sk
+
+	column frequency_sk
+		dataType: int64
+		isHidden
+		lineageTag: e1906bfb-2962-44fe-8ecf-e25dc253f0c0
+		summarizeBy: none
+		sourceColumn: frequency_sk
+
+	column id_regime_sk
+		dataType: int64
+		isHidden
+		lineageTag: 01af6c6d-8502-4dba-85ec-22f304ddbfcf
+		summarizeBy: none
+		sourceColumn: id_regime_sk
+
+	column id_bucket_500
+		dataType: string
+		lineageTag: ee70724f-b2bd-418a-b668-9cac6f55579c
+		summarizeBy: none
+		sourceColumn: id_bucket_500
+		sortByColumn: id_bucket_sort
+
+	column id_bucket_sort
+		dataType: int64
+		isHidden
+		lineageTag: 719b364f-140b-4774-93f4-95c44d768ceb
+		summarizeBy: none
+		sourceColumn: id_bucket_sort
+
+	column is_non_monthly
+		dataType: int64
+		isHidden
+		lineageTag: 49db619a-e7de-4c96-8056-ceadd9f78198
+		summarizeBy: none
+		sourceColumn: is_non_monthly
+
+	column is_id_gt_4000
+		dataType: int64
+		isHidden
+		lineageTag: 3a2267ef-41b5-4c5f-890d-c34ae13b7d91
+		summarizeBy: none
+		sourceColumn: is_id_gt_4000
+
+	column is_district_1
+		dataType: int64
+		isHidden
+		lineageTag: 45a0c07f-1a07-46e4-82c8-49c833f04612
+		summarizeBy: none
+		sourceColumn: is_district_1
+
+	partition fact_account = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_account.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"account_id", Int64.Type}, {"date_sk", Int64.Type}, {"opened_date", type date}, {"district_sk", Int64.Type}, {"frequency_sk", Int64.Type}, {"id_regime_sk", Int64.Type}, {"id_bucket_500", type text}, {"id_bucket_sort", Int64.Type}, {"is_non_monthly", Int64.Type}, {"is_id_gt_4000", Int64.Type}, {"is_district_1", Int64.Type}}, "en-US")
+				in
+				    Typed
+

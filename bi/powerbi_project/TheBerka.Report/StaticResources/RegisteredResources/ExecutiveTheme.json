@@ -1,0 +1,41 @@
+{
+  "name": "BerkaBentoVietnamese",
+  "dataColors": [
+    "#4F6BED",
+    "#0EA5E9",
+    "#10B981",
+    "#F59E0B",
+    "#EF5350",
+    "#8B5CF6",
+    "#64748B",
+    "#1E293B"
+  ],
+  "background": "#F4F6FA",
+  "foreground": "#1E293B",
+  "tableAccent": "#4F6BED",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#EF5350",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E293B",
+      "fontSize": 10
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E293B",
+      "fontSize": 10
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#64748B",
+      "fontSize": 8.5
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1E293B",
+      "fontSize": 22
+    }
+  }
+}

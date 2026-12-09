@@ -1,0 +1,46 @@
+table dim_district
+	lineageTag: b05f0809-dcb8-40cc-87a2-7e17c46499a7
+
+	column district_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 5233d55b-1184-40df-a73e-f9d4eaf9003a
+		summarizeBy: none
+		sourceColumn: district_sk
+
+	column district_id
+		dataType: int64
+		lineageTag: 87c77215-70ce-44ed-b96f-6dc467b6b4fd
+		summarizeBy: none
+		sourceColumn: district_id
+
+	column ten_quan_vi
+		dataType: string
+		lineageTag: 724cf89c-b835-49bf-9b73-f18e98105ed9
+		summarizeBy: none
+		sourceColumn: ten_quan_vi
+
+	column nhom_mad_vi
+		dataType: string
+		lineageTag: b6e042e7-2a52-44ac-8582-4f82e67c1ea0
+		summarizeBy: none
+		sourceColumn: nhom_mad_vi
+
+	column tong_tk_quan
+		dataType: int64
+		isHidden
+		lineageTag: c61b57c2-d593-475b-b30f-e7b4e557e596
+		summarizeBy: none
+		sourceColumn: tong_tk_quan
+
+	partition dim_district = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_district.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"district_sk", Int64.Type}, {"district_id", Int64.Type}, {"ten_quan_vi", type text}, {"nhom_mad_vi", type text}, {"tong_tk_quan", Int64.Type}}, "en-US")
+				in
+				    Typed
+

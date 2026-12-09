@@ -1,0 +1,16 @@
+relationship fact_account_dim_date
+	fromColumn: fact_account.opened_date
+	toColumn: dim_date.full_date
+
+relationship fact_account_dim_district
+	fromColumn: fact_account.district_sk
+	toColumn: dim_district.district_sk
+
+relationship fact_account_dim_frequency
+	fromColumn: fact_account.frequency_sk
+	toColumn: dim_frequency.frequency_sk
+
+relationship fact_account_dim_id_regime
+	fromColumn: fact_account.id_regime_sk
+	toColumn: dim_id_regime.id_regime_sk
+

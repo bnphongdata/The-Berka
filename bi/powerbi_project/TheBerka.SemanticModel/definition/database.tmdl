@@ -1,0 +1,4 @@
+/// Mô hình dữ liệu Star Schema phân tích tài khoản ngân hàng The Berka (Bùi Nhất Phong)
+database TheBerkaSemanticModel
+	compatibilityLevel: 1600
+

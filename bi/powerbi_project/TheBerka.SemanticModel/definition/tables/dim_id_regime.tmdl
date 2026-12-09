@@ -1,0 +1,41 @@
+table dim_id_regime
+	lineageTag: 67a3d7df-4cb9-4f7f-983d-5fdb5bd98c57
+
+	column id_regime_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 21fb2b40-e720-4fda-8977-e88c299a0c55
+		summarizeBy: none
+		sourceColumn: id_regime_sk
+
+	column nhom_id_vi
+		dataType: string
+		lineageTag: 2bdede5f-e973-45d7-b798-e04eeeff7fa4
+		summarizeBy: none
+		sourceColumn: nhom_id_vi
+		sortByColumn: thu_tu_sap_xep
+
+	column mo_ta_mat_do_vi
+		dataType: string
+		lineageTag: 1a7d9c39-fb2a-4222-9452-7072acbd01a8
+		summarizeBy: none
+		sourceColumn: mo_ta_mat_do_vi
+
+	column thu_tu_sap_xep
+		dataType: int64
+		isHidden
+		lineageTag: a99595e5-ac53-4482-8642-521aa6caa1e4
+		summarizeBy: none
+		sourceColumn: thu_tu_sap_xep
+
+	partition dim_id_regime = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_id_regime.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"id_regime_sk", Int64.Type}, {"nhom_id_vi", type text}, {"mo_ta_mat_do_vi", type text}, {"thu_tu_sap_xep", Int64.Type}}, "en-US")
+				in
+				    Typed
+

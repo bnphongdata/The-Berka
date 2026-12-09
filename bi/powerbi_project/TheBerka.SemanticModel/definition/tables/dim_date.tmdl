@@ -1,0 +1,87 @@
+table dim_date
+	lineageTag: 84019d40-875b-4812-b827-0ebae144d800
+	dataCategory: Time
+
+	column date_sk
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e9ed71d8-5ea2-4fac-a518-cc0955f79a9e
+		summarizeBy: none
+		sourceColumn: date_sk
+
+	column full_date
+		dataType: dateTime
+		isUnique
+		formatString: yyyy-MM-dd
+		lineageTag: 8bd1dc0f-fe58-41ed-b961-462e9acaf9ab
+		summarizeBy: none
+		sourceColumn: full_date
+
+	column nam
+		dataType: int64
+		lineageTag: 6219e90f-8e60-4e38-9a16-a3449a410000
+		summarizeBy: none
+		sourceColumn: nam
+
+	column quy
+		dataType: string
+		lineageTag: 784fc57f-eee0-4b74-b948-7de9dea40b33
+		summarizeBy: none
+		sourceColumn: quy
+
+	column thang_so
+		dataType: int64
+		lineageTag: 801b5496-2777-4771-ab93-7fb6a87b1883
+		summarizeBy: none
+		sourceColumn: thang_so
+
+	column thang_nam
+		dataType: string
+		lineageTag: fe931812-53b8-4e59-9d7b-0e7e37de3e37
+		summarizeBy: none
+		sourceColumn: thang_nam
+
+	column thang_nhan
+		dataType: string
+		lineageTag: bde8dca4-60ef-4c7e-9bea-d033a89fba7c
+		summarizeBy: none
+		sourceColumn: thang_nhan
+		sortByColumn: thang_nam
+
+	column ngay_trong_thang
+		dataType: int64
+		lineageTag: e06cd9f0-448e-4e9d-afdc-7f3e6e4a9060
+		summarizeBy: none
+		sourceColumn: ngay_trong_thang
+
+	column thu_so
+		dataType: int64
+		isHidden
+		lineageTag: 23a00621-d884-439a-bea7-1d51869ede73
+		summarizeBy: none
+		sourceColumn: thu_so
+
+	column thu_vi
+		dataType: string
+		lineageTag: aebf1925-c5d4-469e-93c9-1685970fc2a7
+		summarizeBy: none
+		sourceColumn: thu_vi
+		sortByColumn: thu_so
+
+	column cuoi_tuan
+		dataType: string
+		lineageTag: 3511b654-231a-4948-8ba1-be0f98b360b6
+		summarizeBy: none
+		sourceColumn: cuoi_tuan
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_sk", Int64.Type}, {"full_date", type date}, {"nam", Int64.Type}, {"quy", type text}, {"thang_so", Int64.Type}, {"thang_nam", type text}, {"thang_nhan", type text}, {"ngay_trong_thang", Int64.Type}, {"thu_so", Int64.Type}, {"thu_vi", type text}, {"cuoi_tuan", type text}}, "en-US")
+				in
+				    Typed
+
