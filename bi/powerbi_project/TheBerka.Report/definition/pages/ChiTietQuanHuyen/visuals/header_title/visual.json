@@ -5,7 +5,7 @@
     "x": 16,
     "y": 10,
     "z": 0,
-    "height": 60,
+    "height": 58,
     "width": 532,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bảng Chi Tiết 77 Quận / Huyện",
+                    "value": "Bảng Dữ Liệu 77 Quận / Huyện",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "17pt",
                       "color": "#1E293B",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Đối Soát Đầy Đủ Theo Quận · Tỷ Trọng · Kỳ Sao Kê · Nhóm ID > 4.000",
+                    "value": "Chi tiết số lượng tài khoản, kỳ sao kê & tỷ lệ theo quận",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

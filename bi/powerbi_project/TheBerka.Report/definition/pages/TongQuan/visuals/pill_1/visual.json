@@ -3,9 +3,9 @@
   "name": "pill_1",
   "position": {
     "x": 16,
-    "y": 654,
+    "y": 652,
     "z": 500,
-    "height": 52,
+    "height": 54,
     "width": 303,
     "tabOrder": 500
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Đỉnh tăng trưởng 1996",
+                    "value": "Năm 1996 cao nhất: 1.363 tài khoản",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8.5pt",
-                      "color": "#4F6BED",
+                      "fontSize": "9pt",
+                      "color": "#6D4AFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "1.363 tài khoản (+106,2% YoY)",
+                    "value": "Tăng +106% so với năm 1995",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1E293B"
+                      "fontSize": "8.5pt",
+                      "color": "#475569"
                     }
                   }
                 ],
@@ -121,7 +121,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -189,28 +189,62 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "91D"
+                  "Value": "84D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

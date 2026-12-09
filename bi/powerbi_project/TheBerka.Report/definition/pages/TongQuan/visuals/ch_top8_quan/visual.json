@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ch_top8_quan",
   "position": {
-    "x": 860,
-    "y": 186,
+    "x": 856,
+    "y": 184,
     "z": 302,
-    "height": 232,
-    "width": 404,
+    "height": 226,
+    "width": 408,
     "tabOrder": 302
   },
   "visual": {
@@ -156,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EEF2F6'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }
@@ -191,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F6BED'"
+                      "Value": "'#3B6FF5'"
                     }
                   }
                 }
@@ -248,7 +248,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -286,7 +286,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -316,14 +316,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -337,7 +337,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }
@@ -357,7 +357,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 8 Quận Nhiều Tài Khoản Nhất'"
+                  "Value": "'Top 8 Quận / Huyện'"
                 }
               }
             },

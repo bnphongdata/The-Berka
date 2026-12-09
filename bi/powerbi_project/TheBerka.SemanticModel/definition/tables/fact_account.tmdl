@@ -83,7 +83,7 @@ table fact_account
 		displayFolder: 03_Thoi_Gian_Va_Kiem_Toan
 		lineageTag: f01b7924-9bb8-43ad-a385-88c225681a09
 
-	measure 'Sub Tong TK' = FORMAT([So Quan Co Du Lieu], "#,##0") & " quận/huyện · " & FORMAT([TB TK Moi Thang], "#,##0.0") & " TK/tháng"
+	measure 'Sub Tong TK' = FORMAT([So Quan Co Du Lieu], "#,##0") & " quận/huyện"
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: 6bed34e9-ccca-430f-8151-e4db2cfba3b3
 
@@ -91,17 +91,21 @@ table fact_account
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: 787d840f-fc7e-40da-8033-108ebfb6e865
 
-	measure 'Sub Ngoai Thang' = "Tuần: " & FORMAT([So TK Hang Tuan], "#,##0") & " · GD: " & FORMAT([So TK Theo Giao Dich], "#,##0")
+	measure 'Sub Ngoai Thang' = FORMAT([So TK Ngoai Thang], "#,##0") & " tài khoản"
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: c291ab53-adb9-4516-ada1-b490e392c452
 
-	measure 'Sub ID Lon' = FORMAT([So TK ID Lon Hon 4000], "#,##0") & " TK · 2,66× ngoài tháng"
+	measure 'Sub ID Lon' = FORMAT([So TK ID Lon Hon 4000], "#,##0") & " tài khoản"
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: 48d7c74d-0af1-42c8-800d-f2d0921f3ac0
 
-	measure 'Sub Quan 1' = FORMAT([So TK Quan 1], "#,##0") & " TK · Gấp 11,5× trung vị"
+	measure 'Sub Quan 1' = FORMAT([So TK Quan 1], "#,##0") & " tài khoản"
 		displayFolder: 04_Nhan_Dong_KPI
 		lineageTag: eed8783c-3ad4-48dc-baeb-f9cba87010fa
+
+	measure 'Sub TB Thang' = FORMAT(DISTINCTCOUNT(dim_date[thang_nam]), "#,##0") & " tháng"
+		displayFolder: 04_Nhan_Dong_KPI
+		lineageTag: f8ffff55-b9f0-4d64-a549-b0c3a536d373
 
 	column account_id
 		dataType: int64

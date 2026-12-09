@@ -3,9 +3,9 @@
   "name": "p2_mad_groups",
   "position": {
     "x": 646,
-    "y": 396,
+    "y": 398,
     "z": 301,
-    "height": 308,
+    "height": 306,
     "width": 618,
     "tabOrder": 301
   },
@@ -154,7 +154,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EEF2F6'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }
@@ -189,7 +189,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0EA5E9'"
+                      "Value": "'#EC4899'"
                     }
                   }
                 }
@@ -246,7 +246,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -284,7 +284,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -314,14 +314,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -335,7 +335,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }
@@ -355,7 +355,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tập Trung Tài Khoản Theo Nhóm Quận MAD'"
+                  "Value": "'Số Tài Khoản Theo Nhóm Quận'"
                 }
               }
             },
@@ -394,51 +394,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Quận 1 & Top 2–7 vượt ngưỡng ngoại lai |M| > 3,5'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
                 }
               }
             }

@@ -13,11 +13,11 @@ from berka_account_eda.pipeline import get_paths, run_ingestion_pipeline
 
 
 def test_pbi_pbir_tmdl_bindings() -> None:
-    """Verify all 36 PBIR visuals bind cleanly to exported TMDL tables/measures."""
+    """Verify all 37 PBIR visuals bind cleanly to exported TMDL tables/measures."""
     pbi_root = Path(__file__).resolve().parents[1] / "bi" / "powerbi_project"
     res = validate_pbir_against_tmdl(pbi_root)
     assert res["valid"] is True
-    assert res["visual_count"] == 36
+    assert res["visual_count"] == 37
     assert res["missing_bindings"] == []
     assert res["schema_errors"] == []
 

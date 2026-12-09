@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "CauTrucPhapY",
-  "displayName": "Cấu Trúc & Pháp Y",
+  "displayName": "Phân Tích Chi Tiết",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F6FA'"
+                    "Value": "'#F4F5F8'"
                   }
                 }
               }

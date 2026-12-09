@@ -67,11 +67,11 @@ def build_pbi_gold_csvs(out_dir: Path) -> dict[str, int]:
     ]
     for did in range(1, 78):
         if did == 1:
-            grp = "Quận 1 (Đầu tàu)"
+            grp = "Quận trọng điểm (Quận 1)"
         elif did in mad_top_other:
-            grp = "Ngoại lai MAD (Top 2–7)"
+            grp = "Nhóm quy mô lớn (Top 2–7)"
         else:
-            grp = "Nhóm phổ thông (70 quận)"
+            grp = "Nhóm phổ thông"
         dist_rows.append(
             {
                 "district_sk": did,
@@ -130,14 +130,14 @@ def build_pbi_gold_csvs(out_dir: Path) -> dict[str, int]:
             },
             {
                 "id_regime_sk": 1,
-                "nhom_id_vi": "ID <= 4.000",
-                "mo_ta_mat_do_vi": "Mật độ dày (95,1%)",
+                "nhom_id_vi": "Mã ID ≤ 4.000",
+                "mo_ta_mat_do_vi": "Nhóm phổ thông",
                 "thu_tu_sap_xep": 1,
             },
             {
                 "id_regime_sk": 2,
-                "nhom_id_vi": "ID > 4.000",
-                "mo_ta_mat_do_vi": "Mật độ thưa (9,4%)",
+                "nhom_id_vi": "Mã ID > 4.000",
+                "mo_ta_mat_do_vi": "Nhóm mở rộng",
                 "thu_tu_sap_xep": 2,
             },
         ]

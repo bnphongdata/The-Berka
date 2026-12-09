@@ -1,21 +1,21 @@
 {
-  "name": "BerkaBentoVietnamese",
+  "name": "BerkaBentoReferenceTheme",
   "dataColors": [
-    "#4F6BED",
-    "#0EA5E9",
-    "#10B981",
+    "#3B6FF5",
+    "#22C55E",
     "#F59E0B",
-    "#EF5350",
-    "#8B5CF6",
-    "#64748B",
-    "#1E293B"
+    "#6D4AFF",
+    "#14B8A6",
+    "#EC4899",
+    "#94A3B8",
+    "#38BDF8"
   ],
-  "background": "#F4F6FA",
+  "background": "#F4F5F8",
   "foreground": "#1E293B",
-  "tableAccent": "#4F6BED",
-  "good": "#10B981",
+  "tableAccent": "#6D4AFF",
+  "good": "#22C55E",
   "neutral": "#F59E0B",
-  "bad": "#EF5350",
+  "bad": "#EC4899",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
@@ -35,7 +35,51 @@
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "color": "#1E293B",
-      "fontSize": 22
+      "fontSize": 20
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "radius": 14
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#475569"
+              }
+            },
+            "preset": "Custom",
+            "position": "Outer",
+            "angle": 90,
+            "shadowBlur": 18,
+            "shadowSpread": 1,
+            "shadowDistance": 4,
+            "transparency": 84
+          }
+        ]
+      }
     }
   }
 }

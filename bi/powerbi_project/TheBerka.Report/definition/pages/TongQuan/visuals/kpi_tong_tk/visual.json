@@ -3,10 +3,10 @@
   "name": "kpi_tong_tk",
   "position": {
     "x": 16,
-    "y": 82,
+    "y": 80,
     "z": 200,
     "height": 92,
-    "width": 238,
+    "width": 198,
     "tabOrder": 200
   },
   "visual": {
@@ -55,7 +55,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F6BED'"
+                      "Value": "'#4F46E5'"
                     }
                   }
                 }
@@ -71,7 +71,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             }
@@ -95,7 +95,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F8FAFF'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C7D2FE'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -164,7 +164,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -194,14 +194,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -215,7 +215,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }

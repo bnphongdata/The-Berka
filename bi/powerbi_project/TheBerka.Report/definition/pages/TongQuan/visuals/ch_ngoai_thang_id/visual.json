@@ -3,10 +3,10 @@
   "name": "ch_ngoai_thang_id",
   "position": {
     "x": 436,
-    "y": 430,
+    "y": 422,
     "z": 401,
-    "height": 212,
-    "width": 412,
+    "height": 218,
+    "width": 408,
     "tabOrder": 401
   },
   "visual": {
@@ -28,7 +28,7 @@
               },
               "queryRef": "dim_id_regime.nhom_id_vi",
               "nativeQueryRef": "nhom_id_vi",
-              "displayName": "Nhóm ID"
+              "displayName": "Nhóm mã"
             }
           ]
         },
@@ -47,7 +47,7 @@
               },
               "queryRef": "fact_account.Ty Le Ngoai Thang",
               "nativeQueryRef": "Ty Le Ngoai Thang",
-              "displayName": "Tỷ lệ ngoài tháng"
+              "displayName": "Tỷ lệ"
             }
           ]
         }
@@ -156,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EEF2F6'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }
@@ -191,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EF5350'"
+                      "Value": "'#EC4899'"
                     }
                   }
                 }
@@ -248,7 +248,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -286,7 +286,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -316,14 +316,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -337,7 +337,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }
@@ -357,7 +357,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tỷ Lệ Ngoài Tháng Theo Nhóm ID'"
+                  "Value": "'Tỷ Lệ Ngoài Tháng Theo Nhóm'"
                 }
               }
             },

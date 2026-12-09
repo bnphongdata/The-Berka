@@ -1,4 +1,4 @@
-"""Generate PBIP, PBIR (2.0.0), and Bento Executive Theme for The Berka Vietnamese Dashboard.
+"""Generate PBIP, PBIR (2.0.0), and Bento Executive Theme matching the reference HR Bento style.
 
 Author: Bùi Nhất Phong
 """
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -53,11 +54,29 @@ def _proj_msr(entity: str, prop: str, display_name: str | None = None) -> dict[s
     return out
 
 
+def _bento_shadow() -> list[dict[str, Any]]:
+    return [
+        {
+            "properties": {
+                "show": _lit("true"),
+                "color": {"solid": {"color": _lit("'#475569'")}},
+                "preset": _lit("'Custom'"),
+                "position": _lit("'Outer'"),
+                "angle": _lit("90D"),
+                "shadowBlur": _lit("18D"),
+                "shadowSpread": _lit("1D"),
+                "shadowDistance": _lit("4D"),
+                "transparency": _lit("84D"),
+            }
+        }
+    ]
+
+
 def _card_container_objects(
     title: str,
     subtitle: str | dict[str, Any] | None = None,
     bg_hex: str = "#FFFFFF",
-    border_hex: str = "#E2E8F0",
+    border_hex: str = "#E5E7EB",
     radius: int = 14,
 ) -> dict[str, Any]:
     objs: dict[str, Any] = {
@@ -80,21 +99,7 @@ def _card_container_objects(
                 }
             }
         ],
-        "dropShadow": [
-            {
-                "properties": {
-                    "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#0F172A'")}},
-                    "preset": _lit("'Custom'"),
-                    "position": _lit("'Outer'"),
-                    "angle": _lit("90D"),
-                    "shadowBlur": _lit("16D"),
-                    "shadowSpread": _lit("0D"),
-                    "shadowDistance": _lit("4D"),
-                    "transparency": _lit("90D"),
-                }
-            }
-        ],
+        "dropShadow": _bento_shadow(),
         "title": [
             {
                 "properties": {
@@ -134,8 +139,7 @@ def _make_textbox(
     lines: list[dict[str, Any]],
     card_style: bool = False,
     bg_hex: str = "#FFFFFF",
-    border_hex: str = "#E2E8F0",
-    accent_hex: str | None = None,
+    border_hex: str = "#E5E7EB",
 ) -> dict[str, Any]:
     paragraphs = []
     for ln in lines:
@@ -177,32 +181,17 @@ def _make_textbox(
                 }
             }
         ]
-        vco["dropShadow"] = [
+        vco["dropShadow"] = _bento_shadow()
+        vco["padding"] = [
             {
                 "properties": {
-                    "show": _lit("true"),
-                    "color": {"solid": {"color": _lit("'#0F172A'")}},
-                    "preset": _lit("'Custom'"),
-                    "position": _lit("'Outer'"),
-                    "angle": _lit("90D"),
-                    "shadowBlur": _lit("14D"),
-                    "shadowSpread": _lit("0D"),
-                    "shadowDistance": _lit("3D"),
-                    "transparency": _lit("91D"),
+                    "top": _lit("8D"),
+                    "bottom": _lit("6D"),
+                    "left": _lit("12D"),
+                    "right": _lit("12D"),
                 }
             }
         ]
-        if accent_hex:
-            vco["padding"] = [
-                {
-                    "properties": {
-                        "top": _lit("10D"),
-                        "bottom": _lit("6D"),
-                        "left": _lit("14D"),
-                        "right": _lit("12D"),
-                    }
-                }
-            ]
     else:
         vco["background"] = [{"properties": {"show": _lit("false")}}]
         vco["border"] = [{"properties": {"show": _lit("false")}}]
@@ -268,14 +257,12 @@ def _make_kpi_card(
     msr_name: str,
     sub_msr_name: str,
     accent_hex: str = "#1E293B",
-    bg_hex: str = "#FFFFFF",
-    border_hex: str = "#E2E8F0",
 ) -> dict[str, Any]:
     vco = _card_container_objects(
         title=title,
         subtitle={"expr": _msr(entity, sub_msr_name)},
-        bg_hex=bg_hex,
-        border_hex=border_hex,
+        bg_hex="#FFFFFF",
+        border_hex="#E5E7EB",
         radius=14,
     )
     return {
@@ -292,7 +279,7 @@ def _make_kpi_card(
                         "properties": {
                             "color": {"solid": {"color": _lit(f"'{accent_hex}'")}},
                             "fontFamily": _lit("'Segoe UI Semibold'"),
-                            "fontSize": _lit("22D"),
+                            "fontSize": _lit("20D"),
                         }
                     }
                 ],
@@ -370,7 +357,7 @@ def _make_chart(
                 "properties": {
                     "showAxisTitle": _lit("false"),
                     "gridlineShow": _lit("true"),
-                    "gridlineColor": {"solid": {"color": _lit("'#EEF2F6'")}},
+                    "gridlineColor": {"solid": {"color": _lit("'#F1F5F9'")}},
                     "labelColor": {"solid": {"color": _lit("'#64748B'")}},
                     "fontSize": _lit("8D"),
                 }
@@ -502,7 +489,6 @@ def _make_table(
     h: int,
     z: int,
     title: str,
-    subtitle: str,
     projections: list[dict[str, Any]],
 ) -> dict[str, Any]:
     return {
@@ -525,7 +511,7 @@ def _make_table(
                     {
                         "properties": {
                             "fontColor": {"solid": {"color": _lit("'#1E293B'")}},
-                            "backColor": {"solid": {"color": _lit("'#F1F5F9'")}},
+                            "backColor": {"solid": {"color": _lit("'#F8FAFC'")}},
                             "fontFamily": _lit("'Segoe UI Semibold'"),
                             "fontSize": _lit("9D"),
                         }
@@ -540,28 +526,26 @@ def _make_table(
                     }
                 ],
             },
-            "visualContainerObjects": _card_container_objects(
-                title=title, subtitle=subtitle, radius=14
-            ),
+            "visualContainerObjects": _card_container_objects(title=title, radius=14),
             "drillFilterOtherVisuals": True,
         },
     }
 
 
 def _header_and_slicers(title: str, subtitle: str) -> list[dict[str, Any]]:
-    items = [
+    return [
         _make_textbox(
             name="header_title",
             x=16,
             y=10,
             w=532,
-            h=60,
+            h=58,
             z=0,
             lines=[
                 {
                     "text": title,
                     "fontFamily": "Segoe UI Semibold",
-                    "fontSize": 16,
+                    "fontSize": 17,
                     "color": "#1E293B",
                     "bold": True,
                 },
@@ -569,28 +553,28 @@ def _header_and_slicers(title: str, subtitle: str) -> list[dict[str, Any]]:
             ],
             card_style=False,
         ),
-        _make_slicer("slicer_nam", 564, 12, 166, 58, 100, "Năm Mở TK", "dim_date", "nam"),
+        _make_slicer("slicer_nam", 564, 12, 166, 56, 100, "Năm", "dim_date", "nam"),
         _make_slicer(
-            "slicer_ky", 742, 12, 166, 58, 101, "Kỳ Sao Kê", "dim_frequency", "ky_sao_ke_vi"
+            "slicer_ky", 742, 12, 166, 56, 101, "Kỳ Sao Kê", "dim_frequency", "ky_sao_ke_vi"
         ),
         _make_slicer(
-            "slicer_id", 920, 12, 166, 58, 102, "Nhóm Mã ID", "dim_id_regime", "nhom_id_vi"
+            "slicer_id", 920, 12, 166, 56, 102, "Nhóm Mã ID", "dim_id_regime", "nhom_id_vi"
         ),
         _make_slicer(
-            "slicer_quan", 1098, 12, 166, 58, 103, "Quận / Huyện", "dim_district", "ten_quan_vi"
+            "slicer_quan", 1098, 12, 166, 56, 103, "Quận / Huyện", "dim_district", "ten_quan_vi"
         ),
     ]
-    return items
 
 
 def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
-    """Write .pbip, .pbism, .pbir, ExecutiveTheme.json, and 3-page PBIR definitions."""
+    """Write .pbip, .pbism, .pbir, ExecutiveTheme.json, and 3-page Bento PBIR definitions."""
     sm_dir = pbi_root / f"{PROJECT_NAME}.SemanticModel"
     rep_dir = pbi_root / f"{PROJECT_NAME}.Report"
     def_dir = rep_dir / "definition"
+    if (def_dir / "pages").exists():
+        shutil.rmtree(def_dir / "pages")
     theme_path = rep_dir / "StaticResources" / "RegisteredResources" / "ExecutiveTheme.json"
 
-    # 1. .pbip & .pbism & .pbir & version.json
     _write_json(
         pbi_root / f"{PROJECT_NAME}.pbip",
         {
@@ -624,35 +608,57 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
         },
     )
 
-    # 2. Calm Bento Executive Theme
+    # Reference HR Bento Color Palette + Shadows
     theme = {
-        "name": "BerkaBentoVietnamese",
+        "name": "BerkaBentoReferenceTheme",
         "dataColors": [
-            "#4F6BED",
-            "#0EA5E9",
-            "#10B981",
+            "#3B6FF5",
+            "#22C55E",
             "#F59E0B",
-            "#EF5350",
-            "#8B5CF6",
-            "#64748B",
-            "#1E293B",
+            "#6D4AFF",
+            "#14B8A6",
+            "#EC4899",
+            "#94A3B8",
+            "#38BDF8",
         ],
-        "background": "#F4F6FA",
+        "background": "#F4F5F8",
         "foreground": "#1E293B",
-        "tableAccent": "#4F6BED",
-        "good": "#10B981",
+        "tableAccent": "#6D4AFF",
+        "good": "#22C55E",
         "neutral": "#F59E0B",
-        "bad": "#EF5350",
+        "bad": "#EC4899",
         "textClasses": {
             "title": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 10},
             "header": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 10},
             "label": {"fontFace": "Segoe UI", "color": "#64748B", "fontSize": 8.5},
-            "callout": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 22},
+            "callout": {"fontFace": "Segoe UI Semibold", "color": "#1E293B", "fontSize": 20},
+        },
+        "visualStyles": {
+            "*": {
+                "*": {
+                    "background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+                    "border": [
+                        {"show": True, "color": {"solid": {"color": "#E5E7EB"}}, "radius": 14}
+                    ],
+                    "dropShadow": [
+                        {
+                            "show": True,
+                            "color": {"solid": {"color": "#475569"}},
+                            "preset": "Custom",
+                            "position": "Outer",
+                            "angle": 90,
+                            "shadowBlur": 18,
+                            "shadowSpread": 1,
+                            "shadowDistance": 4,
+                            "transparency": 84,
+                        }
+                    ],
+                }
+            }
         },
     }
     _write_json(theme_path, theme)
 
-    # 3. report.json
     _write_json(
         def_dir / "report.json",
         {
@@ -686,11 +692,10 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
         },
     )
 
-    # 4. pages.json
     pages_meta = [
         ("TongQuan", "Tổng Quan"),
-        ("CauTrucPhapY", "Cấu Trúc & Pháp Y"),
-        ("ChiTietQuanHuyen", "Chi Tiết Quận/Huyện"),
+        ("CauTrucPhapY", "Phân Tích Chi Tiết"),
+        ("ChiTietQuanHuyen", "Bảng Dữ Liệu Quận"),
     ]
     _write_json(
         def_dir / "pages" / "pages.json",
@@ -701,108 +706,118 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
         },
     )
 
-    # 5. Page definitions + visuals
     page_visuals: dict[str, list[dict[str, Any]]] = {
         "TongQuan": [
             *_header_and_slicers(
-                "Phân Tích Tài Khoản Ngân Hàng — The Berka",
-                "Danh Mục Tài Khoản (1993 – 1997) · 4.500 Tài Khoản · 77 Quận/Huyện",
+                "Báo Cáo Tài Khoản Ngân Hàng",
+                "Tổng quan số lượng & cơ cấu tài khoản (1993 – 1997)",
             ),
-            # Row 1: 5 Bento KPI Cards
+            # Row 1: 6 Bento KPI Cards (198px each, 12px gutters)
             _make_kpi_card(
                 "kpi_tong_tk",
                 16,
-                82,
-                238,
+                80,
+                198,
                 92,
                 200,
                 "Tổng Tài Khoản",
                 "fact_account",
                 "Tong Tai Khoan",
                 "Sub Tong TK",
-                "#4F6BED",
-                "#F8FAFF",
-                "#C7D2FE",
+                "#4F46E5",
+            ),
+            _make_kpi_card(
+                "kpi_tb_thang",
+                226,
+                80,
+                198,
+                92,
+                201,
+                "Bình Quân / Tháng",
+                "fact_account",
+                "TB TK Moi Thang",
+                "Sub TB Thang",
+                "#22C55E",
             ),
             _make_kpi_card(
                 "kpi_hang_thang",
-                268,
-                82,
-                238,
+                436,
+                80,
+                198,
                 92,
-                201,
+                202,
                 "Sao Kê Hàng Tháng",
                 "fact_account",
                 "Ty Le Hang Thang",
                 "Sub Hang Thang",
-                "#10B981",
+                "#3B6FF5",
             ),
             _make_kpi_card(
                 "kpi_ngoai_thang",
-                520,
-                82,
-                238,
+                646,
+                80,
+                198,
                 92,
-                202,
+                203,
                 "Sao Kê Ngoài Tháng",
                 "fact_account",
                 "Ty Le Ngoai Thang",
                 "Sub Ngoai Thang",
-                "#F59E0B",
-            ),
-            _make_kpi_card(
-                "kpi_id_lon",
-                772,
-                82,
-                238,
-                92,
-                203,
-                "Nhóm ID > 4.000",
-                "fact_account",
-                "Ty Le ID Lon Hon 4000",
-                "Sub ID Lon",
-                "#EF5350",
+                "#EC4899",
             ),
             _make_kpi_card(
                 "kpi_quan_1",
-                1024,
-                82,
-                240,
+                856,
+                80,
+                198,
                 92,
                 204,
                 "Tỷ Trọng Quận 1",
                 "fact_account",
                 "Ty Trong Quan 1",
                 "Sub Quan 1",
-                "#0EA5E9",
+                "#14B8A6",
             ),
-            # Row 2: 3 Meso Charts
+            _make_kpi_card(
+                "kpi_id_lon",
+                1066,
+                80,
+                198,
+                92,
+                205,
+                "Nhóm Mã > 4.000",
+                "fact_account",
+                "Ty Le ID Lon Hon 4000",
+                "Sub ID Lon",
+                "#F59E0B",
+            ),
+            # Row 2: 3 Meso Bento Charts (Purple Area + Multi Donut + Blue Bar)
             _make_chart(
                 "ch_trend_thang",
                 "areaChart",
                 16,
-                186,
-                452,
-                232,
+                184,
+                448,
+                226,
                 300,
-                "Xu Hướng Mở Tài Khoản Theo Tháng",
+                "Xu Hướng Mở Tài Khoản",
                 "dim_date",
                 "thang_nam",
                 "fact_account",
                 "Tong Tai Khoan",
                 cat_label="Tháng",
                 y_label="Tài khoản",
-                bar_color="#4F6BED",
+                bar_color="#6D4AFF",
                 show_labels=False,
                 sort_desc_by_y=False,
             ),
             _make_chart(
                 "ch_co_cau_ky",
                 "donutChart",
-                480,
-                186,
+                476,
+                184,
                 368,
-                232,
+                226,
                 301,
                 "Cơ Cấu Kỳ Sao Kê",
                 "dim_frequency",
@@ -817,40 +832,40 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             _make_chart(
                 "ch_top8_quan",
                 "clusteredBarChart",
-                860,
-                186,
-                404,
-                232,
+                856,
+                184,
+                408,
+                226,
                 302,
-                "Top 8 Quận Nhiều Tài Khoản Nhất",
+                "Top 8 Quận / Huyện",
                 "dim_district",
                 "ten_quan_vi",
                 "fact_account",
                 "Tong Tai Khoan",
                 cat_label="Quận/Huyện",
                 y_label="Tài khoản",
-                bar_color="#4F6BED",
+                bar_color="#3B6FF5",
                 show_labels=True,
                 sort_desc_by_y=True,
                 top_n=8,
             ),
-            # Row 3: 3 Lower Charts
+            # Row 3: 3 Lower Bento Charts (Purple Column + Pink Rate Bar + Emerald Bar)
             _make_chart(
                 "ch_mo_theo_nam",
                 "clusteredColumnChart",
                 16,
-                430,
+                422,
                 408,
-                212,
+                218,
                 400,
-                "Mở Mới Theo Năm (1993 – 1997)",
+                "Tài Khoản Theo Năm",
                 "dim_date",
                 "nam",
                 "fact_account",
                 "Tong Tai Khoan",
                 cat_label="Năm",
                 y_label="Tài khoản",
-                bar_color="#6366F1",
+                bar_color="#6D4AFF",
                 show_labels=True,
                 sort_desc_by_y=False,
             ),
@@ -858,61 +873,61 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "ch_ngoai_thang_id",
                 "clusteredBarChart",
                 436,
-                430,
-                412,
-                212,
+                422,
+                408,
+                218,
                 401,
-                "Tỷ Lệ Ngoài Tháng Theo Nhóm ID",
+                "Tỷ Lệ Ngoài Tháng Theo Nhóm",
                 "dim_id_regime",
                 "nhom_id_vi",
                 "fact_account",
                 "Ty Le Ngoai Thang",
-                cat_label="Nhóm ID",
-                y_label="Tỷ lệ ngoài tháng",
-                bar_color="#EF5350",
+                cat_label="Nhóm mã",
+                y_label="Tỷ lệ",
+                bar_color="#EC4899",
                 show_labels=True,
                 sort_desc_by_y=True,
             ),
             _make_chart(
                 "ch_thu_trong_tuan",
-                "clusteredColumnChart",
-                860,
-                430,
-                404,
-                212,
+                "clusteredBarChart",
+                856,
+                422,
+                408,
+                218,
                 402,
-                "Phân Bố Theo Thứ Trong Tuần",
+                "Phân Bố Theo Ngày Trong Tuần",
                 "dim_date",
                 "thu_vi",
                 "fact_account",
                 "Tong Tai Khoan",
                 cat_label="Thứ",
                 y_label="Tài khoản",
-                bar_color="#0EA5E9",
+                bar_color="#22C55E",
                 show_labels=True,
                 sort_desc_by_y=False,
             ),
-            # Row 4: 4 Compact Insight Pills (No rambling prose!)
+            # Row 4: 4 Clean Insight Pills (Plain Vietnamese, zero clutter)
             _make_textbox(
                 "pill_1",
                 16,
-                654,
+                652,
                 303,
-                52,
+                54,
                 500,
                 [
                     {
-                        "text": "Đỉnh tăng trưởng 1996",
+                        "text": "Năm 1996 cao nhất: 1.363 tài khoản",
                         "fontFamily": "Segoe UI Semibold",
-                        "fontSize": 8.5,
-                        "color": "#4F6BED",
+                        "fontSize": 9,
+                        "color": "#6D4AFF",
                         "bold": True,
                     },
                     {
-                        "text": "1.363 tài khoản (+106,2% YoY)",
+                        "text": "Tăng +106% so với năm 1995",
                         "fontFamily": "Segoe UI",
-                        "fontSize": 9,
-                        "color": "#1E293B",
+                        "fontSize": 8.5,
+                        "color": "#475569",
                     },
                 ],
                 card_style=True,
@@ -920,23 +935,23 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             _make_textbox(
                 "pill_2",
                 331,
-                654,
+                652,
                 303,
-                52,
+                54,
                 501,
                 [
                     {
-                        "text": "Quận 1 dẫn đầu áp đảo",
+                        "text": "Quận 1 dẫn đầu: 554 tài khoản",
                         "fontFamily": "Segoe UI Semibold",
-                        "fontSize": 8.5,
-                        "color": "#0EA5E9",
+                        "fontSize": 9,
+                        "color": "#3B6FF5",
                         "bold": True,
                     },
                     {
-                        "text": "554 TK (12,3%) · Gấp 11,5× trung vị",
+                        "text": "Chiếm 12,3% tổng số toàn hệ thống",
                         "fontFamily": "Segoe UI",
-                        "fontSize": 9,
-                        "color": "#1E293B",
+                        "fontSize": 8.5,
+                        "color": "#475569",
                     },
                 ],
                 card_style=True,
@@ -944,23 +959,23 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             _make_textbox(
                 "pill_3",
                 646,
-                654,
+                652,
                 303,
-                52,
+                54,
                 502,
                 [
                     {
-                        "text": "Mốc cấu trúc ID > 4.000",
+                        "text": "92,6% chọn sao kê hàng tháng",
                         "fontFamily": "Segoe UI Semibold",
-                        "fontSize": 8.5,
-                        "color": "#EF5350",
+                        "fontSize": 9,
+                        "color": "#22C55E",
                         "bold": True,
                     },
                     {
-                        "text": "15,6% ngoài tháng (gấp 2,66×)",
+                        "text": "Nhóm ngoài tháng chiếm 7,4% (333 TK)",
                         "fontFamily": "Segoe UI",
-                        "fontSize": 9,
-                        "color": "#1E293B",
+                        "fontSize": 8.5,
+                        "color": "#475569",
                     },
                 ],
                 card_style=True,
@@ -968,23 +983,23 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
             _make_textbox(
                 "pill_4",
                 961,
-                654,
+                652,
                 303,
-                52,
+                54,
                 503,
                 [
                     {
-                        "text": "Bất thường lịch mở TK",
+                        "text": "Mã > 4.000 dùng ngoài tháng 15,6%",
                         "fontFamily": "Segoe UI Semibold",
-                        "fontSize": 8.5,
-                        "color": "#F59E0B",
+                        "fontSize": 9,
+                        "color": "#EC4899",
                         "bold": True,
                     },
                     {
-                        "text": "Ngày 8 vọt 302 TK · Ngày 31 = 0",
+                        "text": "Cao hơn nhóm ≤ 4.000 (5,9%)",
                         "fontFamily": "Segoe UI",
-                        "fontSize": 9,
-                        "color": "#1E293B",
+                        "fontSize": 8.5,
+                        "color": "#475569",
                     },
                 ],
                 card_style=True,
@@ -992,24 +1007,23 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
         ],
         "CauTrucPhapY": [
             *_header_and_slicers(
-                "Cấu Trúc Mã ID & Pháp Y Lịch Mở Tài Khoản",
-                "Phân Tích Mật Độ ID (Mốc 4.000) · Ngày Trong Tháng · Kỳ Sao Kê",
+                "Phân Tích Chi Tiết Tài Khoản",
+                "Phân bố theo ngày mở, dải mã tài khoản & nhóm quận",
             ),
             _make_chart(
                 "p2_id_density",
                 "clusteredColumnChart",
                 16,
-                84,
+                82,
                 618,
-                300,
+                304,
                 200,
-                "Mật Độ Dải Mã Account ID (Bước 500)",
+                "Phân Bố Theo Dải Mã Tài Khoản",
                 "fact_account",
                 "id_bucket_500",
                 "fact_account",
                 "Tong Tai Khoan",
-                subtitle="Mật độ giảm 10× ngay sau mốc ID = 4.000",
-                bar_color="#4F6BED",
+                bar_color="#6D4AFF",
                 show_labels=False,
                 sort_desc_by_y=False,
             ),
@@ -1017,16 +1031,15 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "p2_dom",
                 "clusteredColumnChart",
                 646,
-                84,
+                82,
                 618,
-                300,
+                304,
                 201,
-                "Phân Bố Theo Ngày Trong Tháng (1–31)",
+                "Phân Bố Theo Ngày Trong Tháng",
                 "dim_date",
                 "ngay_trong_thang",
                 "fact_account",
                 "Tong Tai Khoan",
-                subtitle="Ngày 8 tăng gấp đôi (302) · Ngày 31 = 0",
                 bar_color="#F59E0B",
                 show_labels=False,
                 sort_desc_by_y=False,
@@ -1035,18 +1048,17 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "p2_freq_by_id",
                 "clusteredBarChart",
                 16,
-                396,
+                398,
                 618,
-                308,
+                306,
                 300,
-                "Cơ Cấu Kỳ Sao Kê Theo Nhóm ID",
+                "Kỳ Sao Kê Theo Nhóm Mã ID",
                 "dim_id_regime",
                 "nhom_id_vi",
                 "fact_account",
                 "Tong Tai Khoan",
                 series_entity="dim_frequency",
                 series_prop="ky_sao_ke_vi",
-                subtitle="So sánh Hàng tháng / Hàng tuần / Theo giao dịch",
                 show_labels=True,
                 sort_desc_by_y=True,
             ),
@@ -1054,62 +1066,58 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                 "p2_mad_groups",
                 "clusteredBarChart",
                 646,
-                396,
+                398,
                 618,
-                308,
+                306,
                 301,
-                "Tập Trung Tài Khoản Theo Nhóm Quận MAD",
+                "Số Tài Khoản Theo Nhóm Quận",
                 "dim_district",
                 "nhom_mad_vi",
                 "fact_account",
                 "Tong Tai Khoan",
-                subtitle="Quận 1 & Top 2–7 vượt ngưỡng ngoại lai |M| > 3,5",
-                bar_color="#0EA5E9",
+                bar_color="#EC4899",
                 show_labels=True,
                 sort_desc_by_y=True,
             ),
         ],
         "ChiTietQuanHuyen": [
             *_header_and_slicers(
-                "Bảng Chi Tiết 77 Quận / Huyện",
-                "Đối Soát Đầy Đủ Theo Quận · Tỷ Trọng · Kỳ Sao Kê · Nhóm ID > 4.000",
+                "Bảng Dữ Liệu 77 Quận / Huyện",
+                "Chi tiết số lượng tài khoản, kỳ sao kê & tỷ lệ theo quận",
             ),
             _make_table(
                 "p3_table_quan",
                 16,
-                84,
+                82,
                 776,
-                620,
+                622,
                 200,
-                "Chi Tiết 77 Quận / Huyện",
-                "Sắp xếp giảm dần theo tổng tài khoản",
+                "Chi Tiết Theo Quận / Huyện",
                 [
                     _proj_col("dim_district", "ten_quan_vi", "Quận/Huyện"),
-                    _proj_col("dim_district", "nhom_mad_vi", "Phân Nhóm MAD"),
+                    _proj_col("dim_district", "nhom_mad_vi", "Phân Nhóm"),
                     _proj_msr("fact_account", "Tong Tai Khoan", "Tổng TK"),
                     _proj_msr("fact_account", "Ty Trong Tong TK", "Tỷ Trọng"),
                     _proj_msr("fact_account", "So TK Hang Thang", "Hàng Tháng"),
                     _proj_msr("fact_account", "So TK Ngoai Thang", "Ngoài Tháng"),
                     _proj_msr("fact_account", "Ty Le Ngoai Thang", "% Ngoài Tháng"),
                     _proj_msr("fact_account", "Ty Le ID Lon Hon 4000", "% ID > 4.000"),
-                    _proj_msr("fact_account", "Canh Bao Mau Nho", "Kiểm Định Mẫu"),
                 ],
             ),
             _make_chart(
                 "p3_top15_quan",
                 "clusteredBarChart",
                 804,
-                84,
+                82,
                 460,
-                620,
+                622,
                 201,
                 "Top 15 Quận Nhiều Tài Khoản Nhất",
                 "dim_district",
                 "ten_quan_vi",
                 "fact_account",
                 "Tong Tai Khoan",
-                subtitle="Quận 1 (554) bỏ xa phần còn lại",
-                bar_color="#4F6BED",
+                bar_color="#3B6FF5",
                 show_labels=True,
                 sort_desc_by_y=True,
                 top_n=15,
@@ -1132,7 +1140,7 @@ def build_powerbi_project(pbi_root: Path) -> dict[str, Any]:
                     "background": [
                         {
                             "properties": {
-                                "color": {"solid": {"color": _lit("'#F4F6FA'")}},
+                                "color": {"solid": {"color": _lit("'#F4F5F8'")}},
                                 "transparency": _lit("0D"),
                             }
                         }

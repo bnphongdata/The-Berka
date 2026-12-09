@@ -3,9 +3,9 @@
   "name": "p3_table_quan",
   "position": {
     "x": 16,
-    "y": 84,
+    "y": 82,
     "z": 200,
-    "height": 620,
+    "height": 622,
     "width": 776,
     "tabOrder": 200
   },
@@ -43,7 +43,7 @@
               },
               "queryRef": "dim_district.nhom_mad_vi",
               "nativeQueryRef": "nhom_mad_vi",
-              "displayName": "Phân Nhóm MAD"
+              "displayName": "Phân Nhóm"
             },
             {
               "field": {
@@ -134,21 +134,6 @@
               "queryRef": "fact_account.Ty Le ID Lon Hon 4000",
               "nativeQueryRef": "Ty Le ID Lon Hon 4000",
               "displayName": "% ID > 4.000"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_account"
-                    }
-                  },
-                  "Property": "Canh Bao Mau Nho"
-                }
-              },
-              "queryRef": "fact_account.Canh Bao Mau Nho",
-              "nativeQueryRef": "Canh Bao Mau Nho",
-              "displayName": "Kiểm Định Mẫu"
             }
           ]
         }
@@ -192,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#F8FAFC'"
                     }
                   }
                 }
@@ -287,7 +272,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -325,7 +310,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -355,14 +340,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -376,7 +361,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }
@@ -396,7 +381,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chi Tiết 77 Quận / Huyện'"
+                  "Value": "'Chi Tiết Theo Quận / Huyện'"
                 }
               }
             },
@@ -435,51 +420,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Sắp xếp giảm dần theo tổng tài khoản'"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#64748B'"
-                    }
-                  }
                 }
               }
             }

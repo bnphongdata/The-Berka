@@ -5,7 +5,7 @@
     "x": 16,
     "y": 10,
     "z": 0,
-    "height": 60,
+    "height": 58,
     "width": 532,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cấu Trúc Mã ID & Pháp Y Lịch Mở Tài Khoản",
+                    "value": "Phân Tích Chi Tiết Tài Khoản",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "17pt",
                       "color": "#1E293B",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Phân Tích Mật Độ ID (Mốc 4.000) · Ngày Trong Tháng · Kỳ Sao Kê",
+                    "value": "Phân bố theo ngày mở, dải mã tài khoản & nhóm quận",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",

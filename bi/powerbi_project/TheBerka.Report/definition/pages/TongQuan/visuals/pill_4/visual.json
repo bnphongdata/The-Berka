@@ -3,9 +3,9 @@
   "name": "pill_4",
   "position": {
     "x": 961,
-    "y": 654,
+    "y": 652,
     "z": 503,
-    "height": 52,
+    "height": 54,
     "width": 303,
     "tabOrder": 503
   },
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bất thường lịch mở TK",
+                    "value": "Mã > 4.000 dùng ngoài tháng 15,6%",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8.5pt",
-                      "color": "#F59E0B",
+                      "fontSize": "9pt",
+                      "color": "#EC4899",
                       "fontWeight": "bold"
                     }
                   }
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ngày 8 vọt 302 TK · Ngày 31 = 0",
+                    "value": "Cao hơn nhóm ≤ 4.000 (5,9%)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#1E293B"
+                      "fontSize": "8.5pt",
+                      "color": "#475569"
                     }
                   }
                 ],
@@ -121,7 +121,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -159,7 +159,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -189,28 +189,62 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
             "shadowDistance": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "91D"
+                  "Value": "84D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

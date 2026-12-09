@@ -3,10 +3,10 @@
   "name": "ch_trend_thang",
   "position": {
     "x": 16,
-    "y": 186,
+    "y": 184,
     "z": 300,
-    "height": 232,
-    "width": 452,
+    "height": 226,
+    "width": 448,
     "tabOrder": 300
   },
   "visual": {
@@ -156,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EEF2F6'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }
@@ -191,7 +191,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#4F6BED'"
+                      "Value": "'#6D4AFF'"
                     }
                   }
                 }
@@ -274,7 +274,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#E5E7EB'"
                     }
                   }
                 }
@@ -312,7 +312,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -342,14 +342,14 @@
             "shadowBlur": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "18D"
                 }
               }
             },
             "shadowSpread": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -363,7 +363,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "84D"
                 }
               }
             }
@@ -383,7 +383,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xu Hướng Mở Tài Khoản Theo Tháng'"
+                  "Value": "'Xu Hướng Mở Tài Khoản'"
                 }
               }
             },

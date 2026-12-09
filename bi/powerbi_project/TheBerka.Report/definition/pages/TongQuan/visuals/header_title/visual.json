@@ -5,7 +5,7 @@
     "x": 16,
     "y": 10,
     "z": 0,
-    "height": 60,
+    "height": 58,
     "width": 532,
     "tabOrder": 0
   },
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Phân Tích Tài Khoản Ngân Hàng — The Berka",
+                    "value": "Báo Cáo Tài Khoản Ngân Hàng",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "16pt",
+                      "fontSize": "17pt",
                       "color": "#1E293B",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Danh Mục Tài Khoản (1993 – 1997) · 4.500 Tài Khoản · 77 Quận/Huyện",
+                    "value": "Tổng quan số lượng & cơ cấu tài khoản (1993 – 1997)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9.5pt",
